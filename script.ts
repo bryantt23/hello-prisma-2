@@ -3,12 +3,73 @@ import { PrismaClient } from './generated/prisma'
 const prisma = new PrismaClient()
 
 async function main() {
-    const user = await prisma.user.findMany({
-        include: {
-            posts: true
-        }
-    })
-    console.dir(user, { depth: null })
+    // =============================
+    // ### Def of Done 1: Users
+    // =============================
+    console.log("\n\n### Def of Done 1: Users\n")
+
+    console.log("Insert users jon and jane")
+    console.log("Select from user table user with username jon")
+    console.log("Select from user table user with username jane")
+    console.log("Show all users")
+
+    /*
+
+    // =============================
+    // ### Def of Done 2: Posts
+    // =============================
+    console.log("\n\n### Def of Done 2: Posts\n")
+
+    console.log("Insert post 'Test post' by jon")
+    console.log("Select post with 'Test post'")
+    console.log("Select post by user 'jon'")
+    console.log("Select post by user 'jane'")
+    console.log("Insert post 'Jane post' by jane")
+
+
+    // =============================
+    // ### Def of Done 3: Comments
+    // =============================
+    console.log("\n\n### Def of Done 3: Comments\n")
+
+    console.log("Jane adds comments to 'Test post'")
+    console.log("Jon adds comment to 'Test post'")
+    console.log("Select comments on 'Test post'")
+    console.log("Select comments from jane")
+    console.log("Select comments from jon")
+
+
+    // =============================
+    // ### Def of Done 4: Likes
+    // =============================
+    console.log("\n\n### Def of Done 4: Likes\n")
+
+    console.log("Jane likes jon's 'Test post'")
+    console.log("Show likes for jon's 'Test post'")
+    console.log("Jane unlikes jon's 'Test post'")
+    console.log("Jane likes 'Jane post'")
+
+
+    // =============================
+    // ### Def of Done 5: Followers
+    // =============================
+    console.log("\n\n### Def of Done 5: Followers\n")
+
+    console.log("Jane follows jon")
+    console.log("Show who jane is following")
+    console.log("Show who is following jon")
+    console.log("Jane unfollows jon")
+
+
+    // =============================
+    // ### Final Boss Def of Done
+    // =============================
+    console.log("\n\n### Final Boss Def of Done\n")
+
+    console.log("Show all details for 'Test post'")
+    console.log("Show details for jon")
+    console.log("Show jane's feed")
+    */
 }
 
 main()
