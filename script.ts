@@ -25,14 +25,15 @@ async function main() {
             photo_url: 'jane_pic'
         }
     })
-    const jon = await prisma.user.findMany({
+        */
+    const jon = await prisma.user.findUnique({
         where: {
             username: 'jon'
         }
     })
     console.log("Select from user table user with username jon", jon)
 
-    const jane = await prisma.user.findMany({
+    const jane = await prisma.user.findUnique({
         where: {
             username: 'jane'
         }
@@ -47,61 +48,97 @@ async function main() {
     // ### Def of Done 2: Posts
     // =============================
     console.log("\n\n### Def of Done 2: Posts\n")
-
-
-
     console.log("Insert post 'Test post' by jon")
+    // await prisma.post.create({
+    //     data: {
+    //         author: {
+    //             connect: {
+    //                 id: jon!.id
+    //             }
+    //         },
+    //         content: "Test post",
+    //     }
+    // })
 
-    console.log("Select post with 'Test post'")
-    console.log("Select post by user 'jon'")
-    console.log("Select post by user 'jane'")
+    const testPost = await prisma.post.findMany({
+        where: {
+            content: "Test post"
+        }
+    })
+    console.log("Select post with 'Test post'", testPost)
+    const jonPost = await prisma.post.findMany({
+        where: {
+            userId: jon!.id
+        }
+    })
+
+    console.log("Select post by user 'jon'", jonPost)
+
+
+    const janePost = await prisma.post.findMany({
+        where: {
+            userId: jane!.id
+        }
+    })
+    console.log("Select post by user 'jane'", janePost)
     console.log("Insert post 'Jane post' by jane")
+    // await prisma.post.create({
+    //     data: {
+    //         author: {
+    //             connect: {
+    //                 id: jane!.id
+    //             }
+    //         },
+    //         content: "Jane post",
+    //     }
+    // })
+
 
 
     // /*
-
-    // =============================
-    // ### Def of Done 3: Comments
-    // =============================
-    console.log("\n\n### Def of Done 3: Comments\n")
-
-    console.log("Jane adds comments to 'Test post'")
-    console.log("Jon adds comment to 'Test post'")
-    console.log("Select comments on 'Test post'")
-    console.log("Select comments from jane")
-    console.log("Select comments from jon")
-
-
-    // =============================
-    // ### Def of Done 4: Likes
-    // =============================
-    console.log("\n\n### Def of Done 4: Likes\n")
-
-    console.log("Jane likes jon's 'Test post'")
-    console.log("Show likes for jon's 'Test post'")
-    console.log("Jane unlikes jon's 'Test post'")
-    console.log("Jane likes 'Jane post'")
-
-
-    // =============================
-    // ### Def of Done 5: Followers
-    // =============================
-    console.log("\n\n### Def of Done 5: Followers\n")
-
-    console.log("Jane follows jon")
-    console.log("Show who jane is following")
-    console.log("Show who is following jon")
-    console.log("Jane unfollows jon")
-
-
-    // =============================
-    // ### Final Boss Def of Done
-    // =============================
-    console.log("\n\n### Final Boss Def of Done\n")
-
-    console.log("Show all details for 'Test post'")
-    console.log("Show details for jon")
-    console.log("Show jane's feed")
+    /*
+        // =============================
+        // ### Def of Done 3: Comments
+        // =============================
+        console.log("\n\n### Def of Done 3: Comments\n")
+    
+        console.log("Jane adds comments to 'Test post'")
+        console.log("Jon adds comment to 'Test post'")
+        console.log("Select comments on 'Test post'")
+        console.log("Select comments from jane")
+        console.log("Select comments from jon")
+    
+    
+        // =============================
+        // ### Def of Done 4: Likes
+        // =============================
+        console.log("\n\n### Def of Done 4: Likes\n")
+    
+        console.log("Jane likes jon's 'Test post'")
+        console.log("Show likes for jon's 'Test post'")
+        console.log("Jane unlikes jon's 'Test post'")
+        console.log("Jane likes 'Jane post'")
+    
+    
+        // =============================
+        // ### Def of Done 5: Followers
+        // =============================
+        console.log("\n\n### Def of Done 5: Followers\n")
+    
+        console.log("Jane follows jon")
+        console.log("Show who jane is following")
+        console.log("Show who is following jon")
+        console.log("Jane unfollows jon")
+    
+    
+        // =============================
+        // ### Final Boss Def of Done
+        // =============================
+        console.log("\n\n### Final Boss Def of Done\n")
+    
+        console.log("Show all details for 'Test post'")
+        console.log("Show details for jon")
+        console.log("Show jane's feed")
         */
 }
 
