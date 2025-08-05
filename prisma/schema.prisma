@@ -18,6 +18,13 @@ model User{
   posts Post[]
 }
 
+model Users{
+  id Int @id @default(autoincrement())
+  username String @unique
+  user_password String
+  photo_url String
+}
+
 model Post{
   id Int @id @default(autoincrement())
   title String
@@ -26,3 +33,4 @@ model Post{
   author User @relation(fields: [authorId], references: [id])
   authorId Int
 }
+
