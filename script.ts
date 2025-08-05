@@ -10,7 +10,7 @@ async function main() {
 
     /*
     console.log("Insert users jon and jane")
-    const jon = await prisma.users.create({
+    await prisma.user.create({
         data: {
             username: 'jon',
             user_password: '123456',
@@ -18,44 +18,47 @@ async function main() {
         }
     })
 
-    const jane = await prisma.users.create({
+    await prisma.user.create({
         data: {
             username: 'jane',
             user_password: '123456',
             photo_url: 'jane_pic'
         }
     })
-    const jon = await prisma.users.findMany({
+    const jon = await prisma.user.findMany({
         where: {
             username: 'jon'
         }
     })
     console.log("Select from user table user with username jon", jon)
 
-    const jane = await prisma.users.findMany({
+    const jane = await prisma.user.findMany({
         where: {
             username: 'jane'
         }
     })
     console.log("Select from user table user with username jane", jane)
 
-    const users = await prisma.users.findMany()
+    const users = await prisma.user.findMany()
     console.log("Show all users", users)
-        */
-
-    /*
+    // */
 
     // =============================
     // ### Def of Done 2: Posts
     // =============================
     console.log("\n\n### Def of Done 2: Posts\n")
 
+
+
     console.log("Insert post 'Test post' by jon")
+
     console.log("Select post with 'Test post'")
     console.log("Select post by user 'jon'")
     console.log("Select post by user 'jane'")
     console.log("Insert post 'Jane post' by jane")
 
+
+    // /*
 
     // =============================
     // ### Def of Done 3: Comments
@@ -99,7 +102,7 @@ async function main() {
     console.log("Show all details for 'Test post'")
     console.log("Show details for jon")
     console.log("Show jane's feed")
-    */
+        */
 }
 
 main()
