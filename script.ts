@@ -8,24 +8,24 @@ async function main() {
     // =============================
     console.log("\n\n### Def of Done 1: Users\n")
 
-    /*
-    console.log("Insert users jon and jane")
-    await prisma.user.create({
-        data: {
-            username: 'jon',
-            user_password: '123456',
-            photo_url: 'jon_pic'
-        }
-    })
 
-    await prisma.user.create({
-        data: {
-            username: 'jane',
-            user_password: '123456',
-            photo_url: 'jane_pic'
-        }
-    })
-        */
+    // console.log("Insert users jon and jane")
+    // await prisma.user.create({
+    //     data: {
+    //         username: 'jon',
+    //         user_password: '123456',
+    //         photo_url: 'jon_pic'
+    //     }
+    // })
+
+    // await prisma.user.create({
+    //     data: {
+    //         username: 'jane',
+    //         user_password: '123456',
+    //         photo_url: 'jane_pic'
+    //     }
+    // })
+
     const jon = await prisma.user.findUnique({
         where: {
             username: 'jon'
@@ -42,13 +42,13 @@ async function main() {
 
     const users = await prisma.user.findMany()
     console.log("Show all users", users)
-    // */
 
     // =============================
     // ### Def of Done 2: Posts
     // =============================
     console.log("\n\n### Def of Done 2: Posts\n")
     console.log("Insert post 'Test post' by jon")
+
     // await prisma.post.create({
     //     data: {
     //         author: {
@@ -60,13 +60,13 @@ async function main() {
     //     }
     // })
 
-    const testPost = await prisma.post.findMany({
+    const testPost = await prisma.post.findFirst({
         where: {
             content: "Test post"
         }
     })
     console.log("Select post with 'Test post'", testPost)
-    const jonPost = await prisma.post.findMany({
+    const jonPost = await prisma.post.findFirst({
         where: {
             userId: jon!.id
         }
@@ -74,14 +74,14 @@ async function main() {
 
     console.log("Select post by user 'jon'", jonPost)
 
-
-    const janePost = await prisma.post.findMany({
+    const janePost = await prisma.post.findFirst({
         where: {
             userId: jane!.id
         }
     })
     console.log("Select post by user 'jane'", janePost)
     console.log("Insert post 'Jane post' by jane")
+
     // await prisma.post.create({
     //     data: {
     //         author: {
@@ -94,20 +94,86 @@ async function main() {
     // })
 
 
+    // =============================
+    // ### Def of Done 3: Comments
+    // =============================
+    console.log("\n\n### Def of Done 3: Comments\n")
 
-    // /*
+    // await prisma.comment.create({
+    //     data: {
+    //         content: "jane's comment 1",
+    //         author: {
+    //             connect: {
+    //                 id: jane!.id
+    //             }
+    //         },
+    //         post: {
+    //             connect: {
+    //                 id: testPost!.id
+    //             }
+    //         },
+    //     }
+    // })
+
+    // await prisma.comment.create({
+    //     data: {
+    //         content: "jane's comment 2",
+    //         author: {
+    //             connect: {
+    //                 id: jane!.id
+    //             }
+    //         },
+    //         post: {
+    //             connect: {
+    //                 id: testPost!.id
+    //             }
+    //         },
+    //     }
+    // })
+
+
+    // await prisma.comment.create({
+    //     data: {
+    //         content: "jon's comment",
+    //         author: {
+    //             connect: {
+    //                 id: jon!.id
+    //             }
+    //         },
+    //         post: {
+    //             connect: {
+    //                 id: testPost!.id
+    //             }
+    //         },
+    //     }
+    // })
+
+    console.log("Jane adds comments to 'Test post'")
+    console.log("Jon adds comment to 'Test post'")
+
+    const testPostComments = await prisma.post.findFirst({
+        where: {
+            content: 'Test post'
+        },
+        include: {
+            comments: true
+        }
+    })
+    console.log("Select comments on 'Test post'", testPostComments)
+
+    const janeComments = await prisma.comment.findMany({
+        where: {
+            userId: jane!.id
+        }
+    })
+    console.log("Select comments from jane", janeComments)
+    const jonComments = await prisma.comment.findMany({
+        where: {
+            userId: jon!.id
+        }
+    })
+    console.log("Select comments from jon", jonComments)
     /*
-        // =============================
-        // ### Def of Done 3: Comments
-        // =============================
-        console.log("\n\n### Def of Done 3: Comments\n")
-    
-        console.log("Jane adds comments to 'Test post'")
-        console.log("Jon adds comment to 'Test post'")
-        console.log("Select comments on 'Test post'")
-        console.log("Select comments from jane")
-        console.log("Select comments from jon")
-    
     
         // =============================
         // ### Def of Done 4: Likes

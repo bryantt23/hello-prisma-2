@@ -17,6 +17,7 @@ model User{
   user_password String
   photo_url String
   posts Post[]
+  comments Comment[]
 }
 
 model Post{
@@ -24,4 +25,14 @@ model Post{
   author User @relation(fields: [userId], references: [id])
   content String
   userId Int
+  comments Comment[]
+}
+
+model Comment{
+  id Int @id @default(autoincrement())
+  author User @relation(fields: [userId], references: [id])
+  post Post @relation(fields: [postId], references: [id])
+  content String
+  userId Int
+  postId Int
 }
