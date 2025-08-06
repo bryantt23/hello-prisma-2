@@ -223,18 +223,56 @@ async function main() {
         }
     })
 
-    /*
     // =============================
     // ### Def of Done 5: Followers
     // =============================
     console.log("\n\n### Def of Done 5: Followers\n")
- 
+
     console.log("Jane follows jon")
-    console.log("Show who jane is following")
-    console.log("Show who is following jon")
+    await prisma.follower.create({
+        data: {
+            followerId: jane!.id,
+            followingId: jon!.id
+        }
+    })
+    let janeFollowing = await prisma.user.findFirst({
+        where: {
+            username: 'jane'
+        },
+        include: {
+            following: true
+        }
+    })
+    console.log("Show who jane is following", janeFollowing)
+
+    const jonFollowers = await prisma.user.findFirst({
+        where: {
+            username: 'jon'
+        },
+        include: {
+            followers: true
+        }
+    })
+    console.log("Show who is following jon", jonFollowers, { depth: null })
     console.log("Jane unfollows jon")
- 
- 
+    await prisma.follower.deleteMany({
+        where: {
+            followerId: jane!.id
+        }
+    })
+
+    janeFollowing = await prisma.user.findFirst({
+        where: {
+            username: 'jane'
+        },
+        include: {
+            following: true
+        }
+    })
+    console.log("Show who jane is following", janeFollowing)
+
+
+    /*
     // =============================
     // ### Final Boss Def of Done
     // =============================
