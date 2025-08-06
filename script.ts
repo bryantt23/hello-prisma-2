@@ -272,16 +272,71 @@ async function main() {
     console.log("Show who jane is following", janeFollowing)
 
 
-    /*
+    console.log("Jane follows jon")
+
+    await prisma.follower.create({
+        data: {
+            followerId: jane!.id,
+            followingId: jon!.id
+        }
+    })
+
+    janeFollowing = await prisma.user.findFirst({
+        where: {
+            username: 'jane'
+        },
+        include: {
+            following: true
+        }
+    })
+    console.log("Show who jane is following", janeFollowing)
+
+
     // =============================
     // ### Final Boss Def of Done
     // =============================
     console.log("\n\n### Final Boss Def of Done\n")
- 
-    console.log("Show all details for 'Test post'")
-    console.log("Show details for jon")
-    console.log("Show jane's feed")
-    */
+
+    const testPostAllDetails = await prisma.post.findFirst({
+        where: {
+            content: 'Test post'
+        },
+        include: {
+            author: true,
+            comments: true,
+            likes: true
+        }
+    })
+    console.log("Show all details for 'Test post'", testPostAllDetails)
+
+    const jonDetails = await prisma.user.findFirst({
+        where: {
+            username: 'jon'
+        },
+        include: {
+            comments: true,
+            followers: true,
+            following: true,
+            likes: true,
+            posts: true
+        }
+    })
+
+    console.log("Show details for jon", jonDetails)
+
+    const janeFeed = await prisma.user.findFirst({
+        where: {
+            username: 'jane'
+        },
+        include: {
+            comments: true,
+            followers: true,
+            following: true,
+            likes: true,
+            posts: true
+        }
+    })
+    console.log("Show jane's feed", janeFeed)
 }
 
 main()
